@@ -48,6 +48,20 @@ final class MoonTests: XCTestCase {
     XCTAssertEqual(result, html)
   }
 
+  func testHighlightCodeBlocks_ShellSession() throws {
+    let html = #"<code class="language-shell-session">$ echo hello</code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<code class="language-shell-session"><span class="token command"><span class="token shell-symbol important">$</span> <span class="token bash language-bash"><span class="token builtin class-name">echo</span> hello</span></span></code>"#
+    XCTAssertEqual(result, expected)
+  }
+  
+  func testHighlightCodeBlocks_Po() throws {
+    let html = #"<code class="language-po">msgid "hello"</code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<code class="language-po"><span class="token keyword">msgid</span> <span class="token string">"hello"</span></code>"#
+    XCTAssertEqual(result, expected)
+  }
+  
   // MARK: - Keep Markup tests
 
   func testHighlightCodeBlocks_PreservesMarkTags() throws {
