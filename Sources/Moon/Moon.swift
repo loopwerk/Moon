@@ -47,7 +47,7 @@ public class Moon {
     // Add helper function to highlight all code blocks in HTML
     try context.eval("""
         function highlightHTML(html) {
-            // Decode HTML entities
+            // Decode HTML entities so Prism can recognize code syntax
             function decodeEntities(str) {
                 return str
                     .replace(/&lt;/g, '<')
@@ -60,21 +60,25 @@ public class Moon {
                     .replace(/&#x([0-9a-fA-F]+);/g, (m, n) => String.fromCharCode(parseInt(n, 16)));
             }
 
-            // Keep Markup: extract HTML tags, replace with placeholders, restore after highlighting
+            // Keep Markup: extract real HTML tags, decode, highlight, restore
             function highlightWithMarkup(code, grammar, lang) {
                 var tags = [];
                 var placeholder = '\\x00MARKUP';
 
-                // Extract all HTML tags and replace with placeholders
+                // Step 1: Extract real HTML tags BEFORE decoding entities
+                // This way <mark> is extracted, but &lt;div&gt; is not (it's still encoded)
                 var stripped = code.replace(/<[^>]+>/g, function(tag) {
                     tags.push(tag);
                     return placeholder + (tags.length - 1) + '\\x00';
                 });
 
-                // Highlight the code without the tags
-                var highlighted = Prism.highlight(stripped, grammar, lang);
+                // Step 2: Decode entities in the remaining content
+                var decoded = decodeEntities(stripped);
 
-                // Restore the tags
+                // Step 3: Highlight the decoded code
+                var highlighted = Prism.highlight(decoded, grammar, lang);
+
+                // Step 4: Restore the extracted tags
                 highlighted = highlighted.replace(/\\x00MARKUP(\\d+)\\x00/g, function(match, index) {
                     return tags[parseInt(index, 10)];
                 });
@@ -86,10 +90,9 @@ public class Moon {
             return html.replace(
                 /<code\\s+class="language-([^"]+)"[^>]*>([\\s\\S]*?)<\\/code>/g,
                 function(match, lang, code) {
-                    var decoded = decodeEntities(code);
                     var grammar = Prism.languages[lang];
                     if (grammar) {
-                        var highlighted = highlightWithMarkup(decoded, grammar, lang);
+                        var highlighted = highlightWithMarkup(code, grammar, lang);
                         return '<code class="language-' + lang + '">' + highlighted + '</code>';
                     }
                     return match; // Return unchanged if language not found
