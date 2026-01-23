@@ -1,7 +1,5 @@
-# Moon
-
 <p align="center">
-  <img src="logo.png" width="200" alt="Moon" />
+  <img src="logo.png" width="200" alt="Moon" /><br/><br/>
 </p>
 
 A Swift library for server-side syntax highlighting using [Prism.js](https://prismjs.com/), via JavaScriptCore.
