@@ -4,6 +4,7 @@ import JXKit
 /// A syntax highlighter that uses Prism.js via JavaScriptCore to highlight code blocks.
 public class Moon {
   private let context: JXContext
+  private let lock = NSLock()
 
   /// Shared instance for convenience (uses default Prism.js bundle, no additional plugins)
   public static let shared: Moon = {
@@ -99,7 +100,10 @@ public class Moon {
   }
 
   /// Process an HTML string, finding all code blocks and applying syntax highlighting.
+  /// This method is thread-safe and can be called from multiple threads concurrently.
   public func highlightCodeBlocks(in html: String) -> String {
+    lock.lock()
+    defer { lock.unlock() }
     do {
       try context.global.setProperty("__html__", html)
       let result = try context.eval("highlightHTML(__html__)")
