@@ -2,68 +2,65 @@
 import XCTest
 
 final class MoonTests: XCTestCase {
-  var highlighter: Moon!
+  var moon: Moon!
 
   override func setUpWithError() throws {
-    highlighter = try Moon()
+    moon = try Moon()
   }
 
-  // MARK: - highlightCodeBlocks() tests
-
-  func testHighlightCodeBlocks_SingleBlock() throws {
-    let html = """
-    <article>
-    <pre><code class="language-python">def test():
-        pass</code></pre>
-    </article>
-    """
-
-    let result = highlighter.highlightCodeBlocks(in: html)
-
-    XCTAssertTrue(result.contains("<span class=\"token"))
-    XCTAssertTrue(result.contains("keyword"))
-    XCTAssertTrue(result.contains("language-python"))
+  func testHighlightCodeBlocks_Python() throws {
+    let html = #"<code class="language-python">x = 1</code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<code class="language-python">x <span class="token operator">=</span> <span class="token number">1</span></code>"#
+    XCTAssertEqual(result, expected)
   }
 
-  func testHighlightCodeBlocks_MultipleBlocks() throws {
-    let html = """
-    <pre><code class="language-python">x = 1</code></pre>
-    <p>Some text</p>
-    <pre><code class="language-javascript">const y = 2;</code></pre>
-    """
-
-    let result = highlighter.highlightCodeBlocks(in: html)
-
-    XCTAssertTrue(result.contains("language-python"))
-    XCTAssertTrue(result.contains("language-javascript"))
-    XCTAssertTrue(result.contains("<p>Some text</p>"))
+  func testHighlightCodeBlocks_JavaScript() throws {
+    let html = #"<code class="language-javascript">const x = 1;</code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<code class="language-javascript"><span class="token keyword">const</span> x <span class="token operator">=</span> <span class="token number">1</span><span class="token punctuation">;</span></code>"#
+    XCTAssertEqual(result, expected)
   }
 
   func testHighlightCodeBlocks_PreservesPreAttributes() throws {
-    let html = """
-    <pre data-title="example.py"><code class="language-python">x = 1</code></pre>
-    """
-
-    let result = highlighter.highlightCodeBlocks(in: html)
-
-    XCTAssertTrue(result.contains("data-title=\"example.py\""))
+    let html = #"<pre data-title="example.py"><code class="language-python">x = 1</code></pre>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<pre data-title="example.py"><code class="language-python">x <span class="token operator">=</span> <span class="token number">1</span></code></pre>"#
+    XCTAssertEqual(result, expected)
   }
 
   func testHighlightCodeBlocks_NoCodeBlocks() throws {
     let html = "<p>Just some text</p>"
-    let result = highlighter.highlightCodeBlocks(in: html)
-
+    let result = moon.highlightCodeBlocks(in: html)
     XCTAssertEqual(result, html)
   }
 
   func testHighlightCodeBlocks_HTMLEntities() throws {
-    let html = """
-    <pre><code class="language-python">if x &lt; 10:
-        print(&quot;less&quot;)</code></pre>
-    """
+    let html = #"<code class="language-python">x &lt; 1</code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<code class="language-python">x <span class="token operator">&lt;</span> <span class="token number">1</span></code>"#
+    XCTAssertEqual(result, expected)
+  }
 
-    let result = highlighter.highlightCodeBlocks(in: html)
+  func testHighlightCodeBlocks_UnknownLanguage() throws {
+    let html = #"<code class="language-notreal">foo bar</code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    XCTAssertEqual(result, html)
+  }
 
-    XCTAssertTrue(result.contains("<span class=\"token"))
+  // MARK: - Keep Markup tests
+
+  func testHighlightCodeBlocks_PreservesMarkTags() throws {
+    let html = #"<code class="language-python"><mark>x = 1</mark></code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<code class="language-python"><mark>x <span class="token operator">=</span> <span class="token number">1</span></mark></code>"#
+    XCTAssertEqual(result, expected)
+  }
+
+  func testHighlightCodeBlocks_PreservesMultipleMarkTags() throws {
+    let html = #"<code class="language-python"><mark>x</mark> = <mark>1</mark></code>"#
+    let result = moon.highlightCodeBlocks(in: html)
+    let expected = #"<code class="language-python"><mark>x</mark> <span class="token operator">=</span> <mark><span class="token number">1</span></mark></code>"#
+    XCTAssertEqual(result, expected)
   }
 }

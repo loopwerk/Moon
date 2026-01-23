@@ -49,7 +49,7 @@ let highlighted = Moon.shared.highlightCodeBlocks(in: html)
 
 ### Additional Plugins
 
-Moon includes a Prism.js bundle with all standard languages plus the Keep Markup plugin. For languages not included (like Svelte), you can load additional plugins:
+Moon includes a Prism.js bundle with all standard languages, and it preserves HTML markup within code blocks, like the [Keep Markup](https://prismjs.com/plugins/keep-markup/) plugin. For languages not included (like Svelte), you can load additional plugins:
 
 ```swift
 let moon = try Moon(additionalPlugins: ["prism-svelte.js"])

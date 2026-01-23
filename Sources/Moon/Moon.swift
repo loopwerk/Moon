@@ -59,6 +59,28 @@ public class Moon {
                     .replace(/&#x([0-9a-fA-F]+);/g, (m, n) => String.fromCharCode(parseInt(n, 16)));
             }
 
+            // Keep Markup: extract HTML tags, replace with placeholders, restore after highlighting
+            function highlightWithMarkup(code, grammar, lang) {
+                var tags = [];
+                var placeholder = '\\x00MARKUP';
+
+                // Extract all HTML tags and replace with placeholders
+                var stripped = code.replace(/<[^>]+>/g, function(tag) {
+                    tags.push(tag);
+                    return placeholder + (tags.length - 1) + '\\x00';
+                });
+
+                // Highlight the code without the tags
+                var highlighted = Prism.highlight(stripped, grammar, lang);
+
+                // Restore the tags
+                highlighted = highlighted.replace(/\\x00MARKUP(\\d+)\\x00/g, function(match, index) {
+                    return tags[parseInt(index, 10)];
+                });
+
+                return highlighted;
+            }
+
             // Find and highlight code blocks
             return html.replace(
                 /<code\\s+class="language-([^"]+)"[^>]*>([\\s\\S]*?)<\\/code>/g,
@@ -66,7 +88,7 @@ public class Moon {
                     var decoded = decodeEntities(code);
                     var grammar = Prism.languages[lang];
                     if (grammar) {
-                        var highlighted = Prism.highlight(decoded, grammar, lang);
+                        var highlighted = highlightWithMarkup(decoded, grammar, lang);
                         return '<code class="language-' + lang + '">' + highlighted + '</code>';
                     }
                     return match; // Return unchanged if language not found
