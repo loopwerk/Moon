@@ -2,14 +2,14 @@
   <img src="logo.png" width="200" alt="Moon" /><br/><br/>
 </p>
 
-A Swift library for server-side syntax highlighting using [Prism.js](https://prismjs.com/), via JavaScriptCore.
+A Swift library for server-side syntax highlighting using [Prism.js](https://prismjs.com/).
 
 ## Features
 
-- Server-side syntax highlighting for 280+ languages
+- Server-side syntax highlighting for 290+ languages
 - Process entire HTML documents
 - Support for custom Prism.js bundles and plugins
-- Cross-platform: macOS and iOS (Linux support via [JXKit](https://github.com/jectivex/JXKit))
+- Cross-platform: macOS, iOS, and Linux
 
 ## Installation
 
@@ -102,7 +102,7 @@ Moon outputs HTML with Prism.js CSS classes:
 </code>
 ```
 
-Use any [Prism.js theme](https://prismjs.com/) to style the output.
+Use any [Prism.js theme](https://github.com/PrismJS/prism-themes) to style the output.
 
 ## Requirements
 
