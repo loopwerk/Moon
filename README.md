@@ -113,10 +113,10 @@ On Linux, you need to install WebKit GTK development libraries:
 
 ```bash
 # Ubuntu/Debian
-sudo apt install libjavascriptcoregtk-4.0-dev
+sudo apt install libjavascriptcoregtk-4.1-dev
 
 # Fedora
-sudo dnf install webkit2gtk4.0-devel
+sudo dnf install webkit2gtk4.1-devel
 ```
 
 ## License

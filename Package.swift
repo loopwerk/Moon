@@ -15,7 +15,7 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/jectivex/JXKit", from: "3.5.1"),
+    .package(url: "https://github.com/jectivex/JXKit", branch: "main"),
   ],
   targets: [
     .target(
