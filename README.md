@@ -2,7 +2,7 @@
   <img src="logo.png" width="200" alt="Moon" /><br/><br/>
 </p>
 
-A Swift library for server-side syntax highlighting using [Prism.js](https://prismjs.com/).
+A (Linux compatible) Swift library for server-side syntax highlighting using [Prism.js](https://prismjs.com/).
 
 ## Features
 
@@ -17,7 +17,7 @@ Add Moon to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/loopwerk/Moon", from: "1.0.0"),
+  .package(url: "https://github.com/loopwerk/Moon", from: "1.0.0"),
 ]
 ```
 
@@ -25,8 +25,8 @@ Then add it to your target:
 
 ```swift
 .target(
-    name: "YourTarget",
-    dependencies: ["Moon"]
+  name: "YourTarget",
+  dependencies: ["Moon"]
 )
 ```
 
@@ -40,7 +40,7 @@ import Moon
 // Process an entire HTML document
 let html = """
 <pre><code class="language-python">def hello():
-    print("Hello, World!")
+  print("Hello, World!")
 </code></pre>
 """
 
@@ -59,11 +59,11 @@ The plugin files must be included in your target's resources:
 
 ```swift
 .target(
-    name: "YourTarget",
-    dependencies: ["Moon"],
-    resources: [
-        .copy("Resources/prism-svelte.js"),
-    ]
+  name: "YourTarget",
+  dependencies: ["Moon"],
+  resources: [
+    .copy("Resources/prism-svelte.js"),
+  ]
 )
 ```
 
@@ -73,11 +73,11 @@ To use a custom Prism.js bundle, create one at [prismjs.com/download.html](https
 
 ```swift
 .target(
-    name: "YourTarget",
-    dependencies: ["Moon"],
-    resources: [
-        .copy("Resources/prism.js"),
-    ]
+  name: "YourTarget",
+  dependencies: ["Moon"],
+  resources: [
+    .copy("Resources/prism.js"),
+  ]
 )
 ```
 
@@ -111,14 +111,16 @@ Use any [Prism.js theme](https://github.com/PrismJS/prism-themes) to style the o
 
 On Linux, you need to install WebKit GTK development libraries:
 
-```bash
+```shell-session
 # Ubuntu/Debian
-sudo apt install libjavascriptcoregtk-4.1-dev
+$ sudo apt install libjavascriptcoregtk-4.1-dev
 
 # Fedora
-sudo dnf install webkit2gtk4.1-devel
+$ sudo dnf install webkit2gtk4.1-devel
 ```
 
 ## License
 
-MIT
+Moon is available under the MIT license. See the [LICENSE file](https://github.com/loopwerk/Moon/blob/main/LICENSE) for more info.
+
+Prism.js is available under the MIT license. You can find the [LICENSE file here](https://github.com/PrismJS/prism/blob/master/LICENSE).
