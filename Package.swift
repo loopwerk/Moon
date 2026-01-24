@@ -15,7 +15,7 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/loopwerk/JXKit", from: "4.0.0"),
+    .package(url: "https://github.com/jectivex/JXKit", from: "3.6.0"),
   ],
   targets: [
     .target(
