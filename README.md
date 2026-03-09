@@ -106,8 +106,8 @@ Use any [Prism.js theme](https://github.com/PrismJS/prism-themes) to style the o
 
 ## Requirements
 
-- Swift 5.5+
-- macOS 12+ / iOS 15+ / Linux
+- Swift 5.10+
+- macOS 14+ / iOS 17+ / Linux
 
 On Linux, you need to install WebKit GTK development libraries:
 

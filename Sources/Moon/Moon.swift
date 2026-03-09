@@ -2,7 +2,7 @@ import Foundation
 import JXKit
 
 /// A syntax highlighter that uses Prism.js via JavaScriptCore to highlight code blocks.
-public class Moon {
+public class Moon: @unchecked Sendable {
   private let context: JXContext
   private let lock = NSLock()
 
