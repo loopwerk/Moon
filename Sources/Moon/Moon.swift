@@ -60,16 +60,17 @@ public class Moon: @unchecked Sendable {
                     .replace(/&#x([0-9a-fA-F]+);/g, (m, n) => String.fromCharCode(parseInt(n, 16)));
             }
 
-            // Keep Markup: extract real HTML tags, decode, highlight, restore
+            // Keep Markup: extract real HTML tags, decode, highlight, restore.
+            // The placeholders are made of private-use characters only, including the tag index,
+            // so no Prism grammar tokenizes them (as words, constants or numbers) and splits them up.
             function highlightWithMarkup(code, grammar, lang) {
                 var tags = [];
-                var placeholder = '\\x00MARKUP';
 
                 // Step 1: Extract real HTML tags BEFORE decoding entities
                 // This way <mark> is extracted, but &lt;div&gt; is not (it's still encoded)
                 var stripped = code.replace(/<[^>]+>/g, function(tag) {
                     tags.push(tag);
-                    return placeholder + (tags.length - 1) + '\\x00';
+                    return '\\uE000' + String.fromCharCode(0xE100 + tags.length - 1) + '\\uE001';
                 });
 
                 // Step 2: Decode entities in the remaining content
@@ -79,8 +80,8 @@ public class Moon: @unchecked Sendable {
                 var highlighted = Prism.highlight(decoded, grammar, lang);
 
                 // Step 4: Restore the extracted tags
-                highlighted = highlighted.replace(/\\x00MARKUP(\\d+)\\x00/g, function(match, index) {
-                    return tags[parseInt(index, 10)];
+                highlighted = highlighted.replace(/\\uE000([\\uE100-\\uF8FF])\\uE001/g, function(match, index) {
+                    return tags[index.charCodeAt(0) - 0xE100];
                 });
 
                 return highlighted;
